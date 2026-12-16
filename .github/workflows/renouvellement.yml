@@ -16,14 +16,14 @@ jobs:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
 
-      - name: Télécharger l'archive ZIP dans le dossier zip
+      - name: Télécharger l'archive ZIP dans le dossier site
         run: |
           mkdir -p site
-          curl -fsSL "https://www.data.gouv.fr/api/1/datasets/r/98f7cac6-6b29-4859-8739-51b825196959" -o zip/donnees.zip
+          curl -fsSL "https://www.data.gouv.fr/api/1/datasets/r/98f7cac6-6b29-4859-8739-51b825196959" -o site/donnees.zip
 
       - name: Publier sur GitHub si le ZIP a changé
         run: |
-          git add zip/donnees.zip
+          git add site/donnees.zip
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
