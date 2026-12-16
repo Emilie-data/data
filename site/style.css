@@ -1,0 +1,424 @@
+/* ===== Base et variables ===== */
+:root {
+  --vert-principal: #2e7d32;
+  --vert-fonce: #1b5e20;
+  --vert-clair: #e8f5e9;
+  --fond-page: #f5f7f5;
+  --fond-carte: #ffffff;
+  --texte: #1f2933;
+  --texte-secondaire: #52606d;
+  --bordure: #d9e2ec;
+  --rayon: 8px;
+  --ombre: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.fiche-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tag--actif {
+  background-color: #e6f4ea;
+  color: #137333;
+  border: 1px solid #ceead6;
+}
+.tag--info {
+  background-color: #e6f4ea;
+  color: #137333;
+  border: 1px solid #ceead6;
+}
+.tag--etat {
+  background-color: #e6f4ea;
+  color: #137333;
+  border: 1px solid #ceead6;
+}
+.tag--etatr {
+  background-color: #f4e9e6;
+  color: #fc1e1e;
+  border: 1px solid #ead3ce;
+}
+.tag--etatap {
+  background-color: #f4eee6;
+  color: #fc9c1e;
+  border: 1px solid #eadece;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--fond-page);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+/* ===== En-tête ===== */
+header {
+  background-color: var(--fond-carte);
+  border-bottom: 3px solid var(--vert-principal);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+header img {
+  height: 120px;
+  width: auto;
+  object-fit: contain;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--vert-fonce);
+}
+
+/* ===== Navigation ===== */
+nav {
+  background-color: var(--vert-principal);
+  padding: 0.5rem 1.5rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.25rem 0;
+  display: inline-block;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ===== Conteneur principal ===== */
+main {
+  max-width: 1180px;
+  margin: 1.5rem auto;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ===== Zone de filtres ===== */
+/* ===== Zone de filtres (3 colonnes x 2 lignes) ===== */
+section[aria-label^="Filtres"] {
+  background-color: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1.25rem;
+  box-shadow: var(--ombre);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(200px, 1fr));
+  gap: 1rem 1.25rem;
+  align-items: end;
+}
+
+section[aria-label^="Filtres"] > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+@media (max-width: 768px) {
+  section[aria-label^="Filtres"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+section[aria-label^="Filtres"] > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+section[aria-label^="Filtres"] > div > div + div {
+  margin-top: 0.65rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+input[type="text"],
+input[type="search"],
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.95rem;
+  border: 1px solid #bcccdc;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--texte);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--vert-principal);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.18);
+}
+
+/* Cases à cocher */
+section[aria-label^="Filtres"] > div:has(input[type="checkbox"]) {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+section[aria-label^="Filtres"] label:has(input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: var(--vert-clair);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #c8e6c9;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--vert-principal);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ===== Boutons ===== */
+section[aria-label^="Filtres"] > div:has(button) {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+#btnRechercher {
+  background-color: var(--vert-principal);
+  color: #ffffff;
+}
+
+#btnRechercher:hover {
+  background-color: var(--vert-fonce);
+}
+
+#btnReset,
+#btnFermerFiche {
+  background-color: #ffffff;
+  color: var(--texte);
+  border-color: #bcccdc;
+}
+
+#btnReset:hover,
+#btnFermerFiche:hover {
+  background-color: #f0f4f8;
+}
+
+/* ===== Tableau des résultats ===== */
+#dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--fond-carte);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  box-shadow: var(--ombre);
+  border: 1px solid var(--bordure);
+}
+
+#dataTable thead {
+  background-color: var(--vert-fonce);
+  color: #ffffff;
+}
+
+#dataTable th,
+#dataTable td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--bordure);
+  vertical-align: top;
+}
+
+#dataTable th {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+#dataTable tbody tr:nth-child(even) {
+  background-color: #fafcfb;
+}
+
+#dataTable tbody tr:hover {
+  background-color: var(--vert-clair);
+}
+
+#dataTable a {
+  color: var(--vert-fonce);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#dataTable a:hover {
+  text-decoration: underline;
+}
+
+.sous-titre-produit {
+  display: block;
+  font-style: italic;
+  font-size: 0.85em;
+  color: #555555;
+  margin: 2px 0 0 0;
+}
+
+/* ===== Fiche détaillée produit ===== */
+#ficheProduit,
+#detailProduit {
+  background-color: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-left: 5px solid var(--vert-principal);
+  border-radius: var(--rayon);
+  padding: 1.25rem;
+  box-shadow: var(--ombre);
+}
+#listeProduit {
+  background-color: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-left: 5px solid var(--vert-principal);
+  border-radius: var(--rayon);
+  padding: 1.25rem;
+  box-shadow: var(--ombre);
+}
+
+.fiche-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.fiche-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--vert-fonce);
+}
+
+.fiche-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fiche-table th,
+.fiche-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--bordure);
+  text-align: left;
+}
+
+.fiche-table th {
+  width: 220px;
+  color: var(--texte-secondaire);
+  font-weight: 600;
+}
+
+/* ===== Pied de page ===== */
+footer {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  background-color: #e4e7eb;
+  color: var(--texte-secondaire);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+footer a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--vert-fonce);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Responsive mobile ===== */
+@media (max-width: 640px) {
+  header img {
+    height: 80px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  #dataTable {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .fiche-table th {
+    width: auto;
+  }
+}

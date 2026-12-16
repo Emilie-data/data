@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base de données des produits de biocontrôle</title>
+    <link href="style.css" rel="stylesheet">
+    <script src="scriptbis.js" defer></script>
+</head>
+<body>
+    <header>
+        <img src="logo%20plan%C3%A8te.png" alt="Planète Légumes Fleurs et Plantes">
+        <h1>Base de données des produits de biocontrôle</h1>
+    </header>
+
+    <main>
+        <section aria-label="Filtres de recherche multicritères">
+            <div>
+                <label for="searchNomProduit">Nom du produit :</label>
+                <input type="text" id="searchNomProduit" placeholder="Ex. LOVELL">
+            </div>
+
+            <div>
+                <label for="searchSubstances_actives">Substance active :</label>
+                <input type="text" id="searchSubstances_actives" placeholder="Ex. Soufre">
+            </div>
+
+            
+            <div>
+    <label for="searchUsagesSelect">Cultures :</label>
+    <select id="searchUsagesSelect">
+        <option value="">Toutes les catégories</option>
+    </select>
+</div>
+
+            <div>
+                <label for="searchCible">Cibles :</label>
+                <input type="text" id="searchCible" placeholder="Ex. Acariens">
+            </div>
+
+            <div>
+                <label for="searchAMM">N° AMM :</label>
+                <input type="text" id="searchAMM" placeholder="Numéro d'AMM">
+            </div>
+
+            <div>
+                <label for="searchtCulturesSelect">Secteur :</label>
+                <select id="searchtCulturesSelect">
+                    <option value="">Toutes les catégories</option>
+                </select>
+            </div>
+            <div>
+                <label>
+                    <input type="checkbox" class="filtre-case" data-colonne="agri_bio">
+                    Autorisé en agriculture biologique
+                </label>
+
+                <label>
+                    <input type="checkbox" class="filtre-case" data-colonne="jardins">
+                    Autorisé dans les espaces verts
+                </label>
+
+                <label>
+                    <input type="checkbox" class="filtre-case" data-colonne="faible_risque">
+                    Produit à faible risque
+                </label>
+
+                <label>
+                    <input type="checkbox" class="filtre-case" data-colonne="gamme_usage">
+                    Gamme professionnelle
+                </label>
+            </div>
+
+            <div>
+                <button type="button" id="btnRechercher">Rechercher</button>
+                <button type="button" id="btnReset">Réinitialiser</button>
+            </div>
+        </section>
+
+        <table id="dataTable">
+            <thead>
+                <tr>
+                    <th>Nom du produit</th>
+                    <th>Matière active</th>
+                    <th>Cultures</th>
+                    <th>Cibles</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Les lignes seront générées par JS -->
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>Cette base de données a été réalisée à partir des données disponibles sur le <a href="https://ephy.anses.fr" target="_blank" rel="noopener noreferrer"> site E-phy</a></p>
+        <p>Référez-vous au site officiel</p>
+        <p>Actualisation tous les lundis à 00h01</p>
+        <p>L'association Planètes Légumes Fleurs et Plantes ne saurait être tenue responsable d'un usage non autorisé</p>
+
+    </footer>
+</body>
+</html>
