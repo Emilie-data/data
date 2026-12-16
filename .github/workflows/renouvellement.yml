@@ -18,7 +18,7 @@ jobs:
 
       - name: Télécharger l'archive ZIP dans le dossier zip
         run: |
-          mkdir -p zip
+          mkdir -p site
           curl -fsSL "https://www.data.gouv.fr/api/1/datasets/r/98f7cac6-6b29-4859-8739-51b825196959" -o zip/donnees.zip
 
       - name: Publier sur GitHub si le ZIP a changé
