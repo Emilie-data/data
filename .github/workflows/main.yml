@@ -1,0 +1,30 @@
+name: Renouveler les donnees
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mettre a jour le fichier
+        run: |
+          # Exemple : télécharger le fichier à jour
+          curl -fsSL "https://exemple.com/data_ephy.json" -o data_ephy.json
+
+      - name: Enregistrer sur GitHub si modifie
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data_ephy.json
+            git commit -m "Mise a jour automatique"
+            git push
+          fi
