@@ -21,16 +21,17 @@ jobs:
           set -euo pipefail
           rm -rf site/donnees /tmp/donnees.zip
           mkdir -p site/donnees
-          curl -fsSL -A "Mozilla/5.0" \
+          curl -fsSL -H "Cache-Control: no-cache" -A "Mozilla/5.0" \
             "https://www.data.gouv.fr/api/1/datasets/r/cb51408e-2b97-43a4-94e2-c0de5c3bf5b2" \
             -o /tmp/donnees.zip
           unzip -o /tmp/donnees.zip -d site/donnees
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > site/donnees/.derniere_maj
 
-      - name: Publier sur GitHub (même si identique)
+      - name: Publier sur GitHub
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A site/donnees
-          git commit --allow-empty -m "chore: renouvellement forcé de site/donnees ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git commit -m "chore: telechargement force de site/donnees ($(date -u +'%Y-%m-%d %H:%M UTC'))"
           git push
