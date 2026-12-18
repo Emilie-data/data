@@ -31,6 +31,6 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A site
+          git add -A site/donnees
           git commit --allow-empty -m "chore: renouvellement forcé de site/donnees ($(date -u +'%Y-%m-%d %H:%M UTC'))"
           git push
