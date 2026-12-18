@@ -43,7 +43,8 @@ jobs:
             cran::jsonlite
             cran::stringi
             cran::writexl
-            cra::dplyr
+            cran::readxl
+
 
       - name: Exécuter le script R
         run: |
