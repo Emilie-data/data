@@ -42,7 +42,8 @@ jobs:
             cran::writexl
 
       - name: Exécuter le script R
-        run: Rscript site/automatisation_data_ephy.R
+          ls -la site/automatisation_data_ephy.R site/donnees
+          Rscript site/automatisation_data_ephy.R
 
       - name: Publier sur GitHub si les données ont changé
         run: |
