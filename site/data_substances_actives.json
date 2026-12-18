@@ -494,10 +494,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 19,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
-    "substance": "deltamethrine (Deltamethrin)",
-    "substance_lisse": "deltamethrine (Deltamethrin)",
-    "groupe_substance": "deltamethrine (Deltamethrin)"
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 0.015 g/piège",
+    "substance": "deltamethrine (Deltamethrin) 0.015 g/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "9800396",
@@ -1034,8 +1034,8 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 40,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
-    "substance": "deltamethrine (Deltamethrin)",
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 10.0 mg/Unité",
+    "substance": "deltamethrine (Deltamethrin) 10.0 mg/Unite",
     "substance_lisse": "deltamethrine (Deltamethrin)",
     "groupe_substance": "deltamethrine (Deltamethrin)"
   },
@@ -1554,10 +1554,10 @@
     "jardins": "non",
     "faible_risque": "oui",
     "id_ligne": 65,
-    "substance_sans_concentration": "virus de la mosaïque du pépino, souche CH2, isolat 1906  (Pepino Mosaic Virus, CH2 strain, isolate 1906)",
-    "substance": "virus de la mosaique du pepino, souche CH2, isolat 1906 (Pepino Mosaic Virus, CH2 strain, isolate 1906)",
-    "substance_lisse": "virus de la mosaique du pepino, souche CH2, isolat 1906  (Pepino Mosaic Virus, CH2 strain, isolate 1906)",
-    "groupe_substance": "virus de la mosaique du pepino, souche CH2, isolat 1906  (Pepino Mosaic Virus, CH2 strain, isolate 1906)"
+    "substance_sans_concentration": "virus de la mosaïque du pépino, souche CH2, isolat 1906  (Pepino Mosaic Virus, CH2 strain, isolate 1906) 500000.0 particules virales/µL",
+    "substance": "virus de la mosaique du pepino, souche CH2, isolat 1906 (Pepino Mosaic Virus, CH2 strain, isolate 1906) 500000.0 particules virales/µL",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "2180275",
@@ -1674,10 +1674,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 71,
-    "substance_sans_concentration": "esfenvalérate (Esfenvalerate)",
-    "substance": "esfenvalerate (Esfenvalerate)",
-    "substance_lisse": "esfenvalerate (Esfenvalerate)",
-    "groupe_substance": "esfenvalerate (Esfenvalerate)"
+    "substance_sans_concentration": "esfenvalérate (Esfenvalerate) 40.0 mg/piège",
+    "substance": "esfenvalerate (Esfenvalerate) 40.0 mg/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "2210843",
@@ -1754,10 +1754,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 75,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
-    "substance": "deltamethrine (Deltamethrin)",
-    "substance_lisse": "deltamethrine (Deltamethrin)",
-    "groupe_substance": "deltamethrine (Deltamethrin)"
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 15.0 mg/piège",
+    "substance": "deltamethrine (Deltamethrin) 15.0 mg/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "2210939",
@@ -2874,10 +2874,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 128,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
-    "substance": "deltamethrine (Deltamethrin)",
-    "substance_lisse": "deltamethrine (Deltamethrin)",
-    "groupe_substance": "deltamethrine (Deltamethrin)"
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 0.015 g/piège",
+    "substance": "deltamethrine (Deltamethrin) 0.015 g/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "2199996",
@@ -3774,10 +3774,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 161,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
-    "substance": "deltamethrine (Deltamethrin)",
-    "substance_lisse": "deltamethrine (Deltamethrin)",
-    "groupe_substance": "deltamethrine (Deltamethrin)"
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 0.015 g/piège",
+    "substance": "deltamethrine (Deltamethrin) 0.015 g/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "2250300",
@@ -3894,10 +3894,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 166,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
-    "substance": "deltamethrine (Deltamethrin)",
-    "substance_lisse": "deltamethrine (Deltamethrin)",
-    "groupe_substance": "deltamethrine (Deltamethrin)"
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 0.015 g/piège",
+    "substance": "deltamethrine (Deltamethrin) 0.015 g/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "2180058",
@@ -5414,10 +5414,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 227,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
-    "substance": "deltamethrine (Deltamethrin)",
-    "substance_lisse": "deltamethrine (Deltamethrin)",
-    "groupe_substance": "deltamethrine (Deltamethrin)"
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 150.0 mg/piège",
+    "substance": "deltamethrine (Deltamethrin) 150.0 mg/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "9700114",
@@ -5454,10 +5454,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 229,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 0.015 g/diffuseur",
-    "substance": "deltamethrine (Deltamethrin) 0.015 g/diffuseur",
-    "substance_lisse": null,
-    "groupe_substance": null
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
+    "substance": "deltamethrine (Deltamethrin)",
+    "substance_lisse": "deltamethrine (Deltamethrin)",
+    "groupe_substance": "deltamethrine (Deltamethrin)"
   },
   {
     "numero_AMM": "2220335",
@@ -5514,10 +5514,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 231,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
-    "substance": "deltamethrine (Deltamethrin)",
-    "substance_lisse": "deltamethrine (Deltamethrin)",
-    "groupe_substance": "deltamethrine (Deltamethrin)"
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 0.015 g/piège",
+    "substance": "deltamethrine (Deltamethrin) 0.015 g/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "2170392",
@@ -5534,10 +5534,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 232,
-    "substance_sans_concentration": "Deltamethrin (Deltamethrin)",
-    "substance": "Deltamethrin (Deltamethrin)",
-    "substance_lisse": "deltamethrine (Deltamethrin)",
-    "groupe_substance": "deltamethrine (Deltamethrin)"
+    "substance_sans_concentration": "Deltamethrin (Deltamethrin) 0.015 g/piège",
+    "substance": "Deltamethrin (Deltamethrin) 0.015 g/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "2220756",
@@ -5874,10 +5874,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 244,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 0.015 g/diffuseur",
-    "substance": "deltamethrine (Deltamethrin) 0.015 g/diffuseur",
-    "substance_lisse": null,
-    "groupe_substance": null
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
+    "substance": "deltamethrine (Deltamethrin)",
+    "substance_lisse": "deltamethrine (Deltamethrin)",
+    "groupe_substance": "deltamethrine (Deltamethrin)"
   },
   {
     "numero_AMM": "2190187",
@@ -6834,10 +6834,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 283,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
-    "substance": "deltamethrine (Deltamethrin)",
-    "substance_lisse": "deltamethrine (Deltamethrin)",
-    "groupe_substance": "deltamethrine (Deltamethrin)"
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 15.0 mg/piège",
+    "substance": "deltamethrine (Deltamethrin) 15.0 mg/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "2230160",
@@ -7394,10 +7394,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 309,
-    "substance_sans_concentration": "deltaméthrine (Deltamethrin)",
-    "substance": "deltamethrine (Deltamethrin)",
-    "substance_lisse": "deltamethrine (Deltamethrin)",
-    "groupe_substance": "deltamethrine (Deltamethrin)"
+    "substance_sans_concentration": "deltaméthrine (Deltamethrin) 15.0 mg/piège",
+    "substance": "deltamethrine (Deltamethrin) 15.0 mg/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "9000222",
@@ -9074,10 +9074,10 @@
     "jardins": "non",
     "faible_risque": "non",
     "id_ligne": 385,
-    "substance_sans_concentration": "esfenvalérate (Esfenvalerate)",
-    "substance": "esfenvalerate (Esfenvalerate)",
-    "substance_lisse": "esfenvalerate (Esfenvalerate)",
-    "groupe_substance": "esfenvalerate (Esfenvalerate)"
+    "substance_sans_concentration": "esfenvalérate (Esfenvalerate) 40.0 mg/piège",
+    "substance": "esfenvalerate (Esfenvalerate) 40.0 mg/piege",
+    "substance_lisse": null,
+    "groupe_substance": null
   },
   {
     "numero_AMM": "8200489",
