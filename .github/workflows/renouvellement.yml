@@ -21,19 +21,10 @@ jobs:
           set -euo pipefail
           rm -rf site/donnees /tmp/donnees.zip
           mkdir -p site/donnees
-
-          URL="https://www.data.gouv.fr/api/1/datasets/r/cb51408e-2b97-43a4-94e2-c0de5c3bf5b2"
-          SEP="&"
-          if [[ "$URL" != *"?"* ]]; then SEP="?"; fi
-
           curl -fsSL -A "Mozilla/5.0" \
-            -H "Cache-Control: no-cache, no-store" \
-            -H "Pragma: no-cache" \
-            "${URL}${SEP}t=$(date +%s)" \
-            -o /tmp/donnees.zip
-
+          "https://www.data.gouv.fr/api/1/datasets/r/cb51408e-2b97-43a4-94e2-c0de5c3bf5b2" \
+          -o /tmp/donnees.zip
           unzip -o /tmp/donnees.zip -d site/donnees
-          ls -la --full-time site/donnees
 
       - name: Installer les dépendances système R
         run: |
