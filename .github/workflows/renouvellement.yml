@@ -2,7 +2,7 @@ name: Renouveler les donnees
 
 on:
   schedule:
-    # Tous les vendredis à 08:48 UTC
+    # Tous les vendredis à 08:48 UTC (09:48 en heure d'hiver en France)
     - cron: "48 8 * * 5"
   workflow_dispatch:
 
@@ -22,12 +22,13 @@ jobs:
           rm -rf site/donnees /tmp/donnees.zip
           mkdir -p site/donnees
           curl -fsSL -A "Mozilla/5.0" \
-          "https://www.data.gouv.fr/api/1/datasets/r/cb51408e-2b97-43a4-94e2-c0de5c3bf5b2" \
-          -o /tmp/donnees.zip
+            "https://www.data.gouv.fr/api/1/datasets/r/cb51408e-2b97-43a4-94e2-c0de5c3bf5b2" \
+            -o /tmp/donnees.zip
           unzip -o /tmp/donnees.zip -d site/donnees
+
       - name: Publier sur GitHub si les données ont changé
         run: |
-          git add site
+          git add -A site
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -36,4 +37,3 @@ jobs:
           else
             echo "Aucune modification détectée dans site."
           fi
-
