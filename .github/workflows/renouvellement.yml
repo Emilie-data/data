@@ -42,6 +42,7 @@ jobs:
             cran::writexl
 
       - name: Exécuter le script R
+        run: |
           ls -la site/automatisation_data_ephy.R site/donnees
           Rscript site/automatisation_data_ephy.R
 
