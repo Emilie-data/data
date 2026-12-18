@@ -6,7 +6,7 @@ library(jsonlite)
 library(stringi)
 
 # Import des données
-url_csv <- "https://raw.githubusercontent.com/<USER>/<REPO>/<BRANCH>/chemin/usages_des_produits_autorises_utf8.csv"
+url_csv <- "https://raw.githubusercontent.com/biocontroledata/data/main/site/usages_des_produits_autorises_utf8.csv"
 data <- read.csv(url_csv, sep = ";", check.names = FALSE)
 data <- data %>%
   select(where(~ !all(is.na(.x)))) %>%
