@@ -20,7 +20,7 @@ jobs:
         run: |
           rm -rf site/donnees
           mkdir -p site/donnees
-          curl -fsSL "https://www.data.gouv.fr/api/1/datasets/r/98f7cac6-6b29-4859-8739-51b825196959" -o /tmp/donnees.zip
+          curl -fsSL "https://www.data.gouv.fr/api/1/datasets/r/cb51408e-2b97-43a4-94e2-c0de5c3bf5b2" -o /tmp/donnees.zip
           unzip -o /tmp/donnees.zip -d site/donnees
 
       - name: Installer les dépendances système R
