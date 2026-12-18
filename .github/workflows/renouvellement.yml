@@ -26,12 +26,4 @@ jobs:
           -o /tmp/donnees.zip
           unzip -o /tmp/donnees.zip -d site/donnees
 
-      - name: Publier sur GitHub si les données ont changé
-        run: |
-          git add site
-          git add site
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --allow-empty -m "chore: renouvellement donnees EPHY ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
-          git push
           fi
