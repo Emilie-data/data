@@ -20,7 +20,21 @@ if (length(fichiers_locaux) > 0) {
 
 data <- data %>%
   select(where(~ !all(is.na(.x)))) %>%
-  rename_with(~ str_replace_all(.x, " ", "_"))
+  rename_with(~ {
+    .x %>%
+      stringi::stri_trans_general("Latin-ASCII") %>%
+      str_to_lower() %>%
+      str_squish() %>%
+      str_replace_all("[^a-z0-9]+", "_") %>%
+      str_remove("^_|_$")
+  })
+
+# Vérification / repli si la colonne a un nom légèrement différent
+col_mentions <- names(data)[str_detect(names(data), "mentions_autorise")]
+if (length(col_mentions) == 0) {
+  stop(paste("Colonne mentions autorisées introuvable. Colonnes :", paste(names(data), collapse = ", ")))
+}
+data <- data %>% rename(mentions_autorisees = all_of(col_mentions[1]))
 
 # 2. Filtrage selon les biocontrôles
 data <- data %>%
