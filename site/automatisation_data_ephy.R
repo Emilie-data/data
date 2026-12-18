@@ -136,7 +136,7 @@ data <- data %>%
   )
 
 # Exports
-write_xlsx(data, file.path(dossier_sortie, "data_ephy.xlsx"))
-write_xlsx(data_sa, file.path(dossier_sortie, "data_substances_actives.xlsx"))
+#write_xlsx(data, file.path(dossier_sortie, "data_ephy.xlsx"))
+#write_xlsx(data_sa, file.path(dossier_sortie, "data_substances_actives.xlsx"))
 write_json(data, file.path(dossier_sortie, "data_ephy.json"), dataframe = "rows", auto_unbox = TRUE, pretty = TRUE, na = "null")
 write_json(data_sa, file.path(dossier_sortie, "data_substances_actives.json"), dataframe = "rows", auto_unbox = TRUE, pretty = TRUE, na = "null")
