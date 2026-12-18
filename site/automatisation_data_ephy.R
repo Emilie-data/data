@@ -6,8 +6,8 @@ library(jsonlite)
 library(stringi)
 
 # Import des données
-setwd("//DiskStation/Données Est horticole/Essais/ESSAIS 2026/DRAAF Biocontrôle/Guide biocontrôle/Données EPHY")
-data <- read.csv("//DiskStation/Données Est horticole/Essais/ESSAIS 2026/DRAAF Biocontrôle/Guide biocontrôle/Données EPHY/usages_des_produits_autorises_utf8.csv", sep = ";", check.names = FALSE)
+url_csv <- "https://raw.githubusercontent.com/<USER>/<REPO>/<BRANCH>/chemin/usages_des_produits_autorises_utf8.csv"
+data <- read.csv(url_csv, sep = ";", check.names = FALSE)
 data <- data %>%
   select(where(~ !all(is.na(.x)))) %>%
   rename_with(~ str_replace_all(.x, " ", "_"))
