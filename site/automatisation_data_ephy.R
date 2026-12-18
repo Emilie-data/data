@@ -14,7 +14,7 @@ if (length(fichiers_locaux) > 0) {
   if (is.na(fichier_csv)) fichier_csv <- fichiers_locaux[1]
   data <- read_delim(fichier_csv, delim = ";", locale = locale(encoding = "UTF-8"), show_col_types = FALSE)
 } else {
-  url_csv <- "https://raw.githubusercontent.com/biocontroledata/data/main/site/donnees/usages_des_produits_autorises_utf8.csv"
+  url_csv <- "https://raw.githubusercontent.com/biocontroledata/data/main/site/donnees/usages_des_produits_autorises_Windows-1252.csv"
   data <- read_delim(url_csv, delim = ";", locale = locale(encoding = "UTF-8"), show_col_types = FALSE)
 }
 
