@@ -9,7 +9,6 @@ suppressPackageStartupMessages({
 })
 
 # Import des donnÃ©es
-setwd("https://raw.githubusercontent.com/biocontroledata/data/main/site/donnees")
   url_csv <- "https://raw.githubusercontent.com/biocontroledata/data/main/site/donnees/usages_des_produits_autorises_utf8.csv"
   data <- read_delim(url_csv, delim = ";", locale = locale(encoding = "UTF-8"), show_col_types = FALSE)
   select(where(~ !all(is.na(.x)))) %>%
@@ -52,7 +51,7 @@ data<- data %>%
 
 ## Ne garder que les cultures spÃ©cialisÃ©es. Comment faire sans appeler de ficher extÃ©rieur Ã  nouveau ? rÃ©ussir Ã  copier le contenu du tableau pour Ã§a
 library(readxl)
-correspondance_culture <- read_excel("//DiskStation/DonnÃ©es Est horticole/Essais/ESSAIS 2026/DRAAF BiocontrÃ´le/Guide biocontrÃ´le/DonnÃ©es EPHY/correspondance_culture.xlsx")
+correspondance_culture <- read_excel(""https://raw.githubusercontent.com/biocontroledata/data/main/site/correspondance_culture.xlsx")
 # culture<-correspondance_culture$Culture
 # corres_culture <- as.data.frame(culture<-culture)
 
