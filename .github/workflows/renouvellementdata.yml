@@ -44,10 +44,10 @@ jobs:
       - name: Exécuter le script R
         env:
           EPHY_CSV: site/donnees/usages_des_produits_autorises_utf8.csv
-          CORRESP_CULTURE: data_ref/correspondance_culture.xlsx
-          CORRESP_SA: data_ref/correspondance_substance_active.xlsx
+          CORRESP_CULTURE: site/correspondance_culture.xlsx
+          CORRESP_SA: site/correspondance_substance_active.xlsx
           SORTIE_DIR: site
-        run: Rscript scripts/traiter_ephy.R
+        run: Rscript site/automatisation_data_ephy.R
 
       - name: Publier sur GitHub si les données ont changé
         run: |
