@@ -51,7 +51,7 @@ data<- data %>%
 
 ## Ne garder que les cultures spÃ©cialisÃ©es. Comment faire sans appeler de ficher extÃ©rieur Ã  nouveau ? rÃ©ussir Ã  copier le contenu du tableau pour Ã§a
 library(readxl)
-correspondance_culture <- read_excel(""https://raw.githubusercontent.com/biocontroledata/data/main/site/correspondance_culture.xlsx")
+correspondance_culture <- read_excel("https://raw.githubusercontent.com/biocontroledata/data/main/site/correspondance_culture.xlsx")
 # culture<-correspondance_culture$Culture
 # corres_culture <- as.data.frame(culture<-culture)
 
@@ -95,7 +95,7 @@ data_sa <- data_sa %>%
   mutate(substance = stringi::stri_trans_general(substance_sans_concentration, "Latin-ASCII"))
 
 ## Appel du tableau de correspondance
-correspondance_sa <- read_excel("//DiskStation/DonnÃ©es Est horticole/Essais/ESSAIS 2026/DRAAF BiocontrÃ´le/Guide biocontrÃ´le/DonnÃ©es EPHY/correspondance_substance_active.xlsx")
+correspondance_sa <- read_excel("https://raw.githubusercontent.com/biocontroledata/data/main/site/correspondance_substance_active.xlsx")
 
 ## Nettoyage des espaces invisibles pour palier une erreur qui restait
 nettoyer_substance <- function(x) {
