@@ -12,10 +12,10 @@ fichiers_locaux <- list.files("site/donnees", pattern = "\\.csv$", full.names = 
 if (length(fichiers_locaux) > 0) {
   fichier_csv <- fichiers_locaux[str_detect(basename(fichiers_locaux), "usages")][1]
   if (is.na(fichier_csv)) fichier_csv <- fichiers_locaux[1]
-  data <- read_delim(fichier_csv, delim = ";", locale = locale(encoding = "Windows-1252"), show_col_types = FALSE)
+  data <- read_delim(fichier_csv, delim = ";", locale = locale(encoding = "UTF-8"), show_col_types = FALSE)
 } else {
-  url_csv <- "https://raw.githubusercontent.com/biocontroledata/data/main/site/donnees/usages_des_produits_autorises_Windows-1252.csv"
-  data <- read_delim(url_csv, delim = ";", locale = locale(encoding = "Windows-1252"), show_col_types = FALSE)
+  url_csv <- "https://raw.githubusercontent.com/biocontroledata/data/main/site/donnees/usages_des_produits_autorises_utf8.csv"
+  data <- read_delim(url_csv, delim = ";", locale = locale(encoding = "UTF-8"), show_col_types = FALSE)
 }
 
 data <- data %>%
