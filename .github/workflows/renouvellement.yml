@@ -26,31 +26,6 @@ jobs:
           -o /tmp/donnees.zip
           unzip -o /tmp/donnees.zip -d site/donnees
 
-      - name: Installer les dépendances système R
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libxml2-dev libcurl4-openssl-dev libssl-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev
-
-      - name: Installer R
-        uses: r-lib/actions/setup-r@v2
-
-      - name: Installer les packages R (avec cache)
-        uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          cache-version: 1
-          packages: |
-            cran::tidyverse
-            cran::jsonlite
-            cran::stringi
-            cran::writexl
-            cran::readxl
-
-
-      - name: Exécuter le script R
-        run: |
-          ls -la site/automatisation_data_ephy.R site/donnees
-          Rscript site/automatisation_data_ephy.R
-
       - name: Publier sur GitHub si les données ont changé
         run: |
           git add site
