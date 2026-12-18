@@ -78,22 +78,14 @@ data_sa <- data_prod %>%
   separate_rows(Substances_actives, sep = "\\s*\\+\\s*")
 
 # Supprimer les concentrations en fin de chaîne
-unites_regex <- paste(
-  "g/L", "g/kg", "mg/diffuseur", "g/piège", "g/piege", "mg/L", "UFC/g",
-  "Corps viraux/L", "%", "spores/g", "spores/kg", "OB/L", "UFC/kg", "UFC/L",
-  "UFC/mL", "UI/g", "UI/mg", "particules virales/µL", "particules virales/uL",
-  "mg/Unite", "mg/Unité", "mg/piege", "mg/piège",
-  sep = "|"
-)
-
 data_sa <- data_sa %>%
-  mutate(
-    substance_sans_concentration = str_remove(
-      Substances_actives,
-      paste0("\\s+[0-9][0-9., ]*\\s*(", unites_regex, ")$")
-    ),
-    substance = stri_trans_general(substance_sans_concentration, "Latin-ASCII")
-  )
+  mutate(substance_sans_concentration = str_remove(Substances_actives,
+                    "\\s+[0-9][0-9. ]*\\s*(g/L|g/kg|mg/diffuseur|g/piÃ¨ge|mg/L|UFC/g|Corps viraux/L|%|spores/g|spores/kg|OB/L|UFC/kg|UFC/L|UFC/mL|UI/g|UI/mg|particules virales/ÂµL|g/diffuseur|mg/Unite|mg/piege|mg/piÃ¨ge)$"))
+### Supprimer les accents
+data_sa <- data_sa %>% 
+  mutate(substance = stringi::stri_trans_general(substance_sans_concentration, "Latin-ASCII"))
+
+correspondance_sa <- read_excel(fichier_corresp_sa)
 
 nettoyer_substance <- function(x) {
   x <- as.character(x)
@@ -102,8 +94,6 @@ nettoyer_substance <- function(x) {
   x <- str_squish(x)
   stri_trans_general(x, "Latin-ASCII")
 }
-
-correspondance_sa <- read_excel(fichier_corresp_sa)
 
 data_sa <- data_sa %>%
   mutate(substance = nettoyer_substance(substance))
