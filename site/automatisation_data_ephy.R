@@ -52,7 +52,7 @@ data <- data %>%
   )
 
 # Correspondance cultures (sans setwd)
-correspondance_culture <- read_excel(fichier_corresp_culture)
+correspondance_culture <- read_excel(correspondance_culture)
 
 data <- data %>%
   filter(culture %in% correspondance_culture$culture) %>%
@@ -103,7 +103,7 @@ nettoyer_substance <- function(x) {
   stri_trans_general(x, "Latin-ASCII")
 }
 
-correspondance_sa <- read_excel(fichier_corresp_sa)
+correspondance_sa <- read_excel(correspondance_substance_active)
 
 data_sa <- data_sa %>%
   mutate(substance = nettoyer_substance(substance))
