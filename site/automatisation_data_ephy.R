@@ -11,6 +11,7 @@ suppressPackageStartupMessages({
 # Import des donnÃ©es
   url_csv <- "https://raw.githubusercontent.com/biocontroledata/data/main/site/donnees/usages_des_produits_autorises_utf8.csv"
   data <- read_delim(url_csv, delim = ";", locale = locale(encoding = "UTF-8"), show_col_types = FALSE)
+  stopifnot(exists("data"), is.data.frame(data))
   select(where(~ !all(is.na(.x)))) %>%
   rename_with(~ str_replace_all(.x, " ", "_"))
 
