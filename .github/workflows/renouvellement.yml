@@ -16,12 +16,12 @@ jobs:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
 
-      - name: Télécharger et dézipper dans data/site/donnees
+      - name: Télécharger et dézipper dans site/donnees
         run: |
-          rm -rf data/site/donnees
-          mkdir -p data/site/donnees
+          rm -rf site/donnees
+          mkdir -p site/donnees
           curl -fsSL "https://www.data.gouv.fr/api/1/datasets/r/cb51408e-2b97-43a4-94e2-c0de5c3bf5b2" -o /tmp/donnees.zip
-          unzip -o /tmp/donnees.zip -d data/site/donnees
+          unzip -o /tmp/donnees.zip -d site/donnees
 
       - name: Installer les dépendances système R
         run: |
@@ -42,16 +42,16 @@ jobs:
             cran::writexl
 
       - name: Exécuter le script R
-        run: Rscript data/site/automatisation_data_ephy.R
+        run: Rscript site/automatisation_data_ephy.R
 
       - name: Publier sur GitHub si les données ont changé
         run: |
-          git add data/site
+          git add site
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "chore: mise a jour des donnees EPHY et exports"
             git push
           else
-            echo "Aucune modification détectée dans data/site."
+            echo "Aucune modification détectée dans site."
           fi
