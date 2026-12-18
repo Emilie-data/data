@@ -2,7 +2,7 @@ name: Renouveler les donnees
 
 on:
   schedule:
-    # Tous les vendredis à 08:48 UTC (09:48 en heure d'hiver en France)
+    # Tous les vendredis à 08:48 UTC
     - cron: "48 8 * * 5"
   workflow_dispatch:
 
@@ -26,14 +26,11 @@ jobs:
             -o /tmp/donnees.zip
           unzip -o /tmp/donnees.zip -d site/donnees
 
-      - name: Publier sur GitHub si les données ont changé
+      - name: Publier sur GitHub (même si identique)
         run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A site
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: mise a jour des donnees dans site"
-            git push
-          else
-            echo "Aucune modification détectée dans site."
-          fi
+          git commit --allow-empty -m "chore: renouvellement forcé de site/donnees ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push
