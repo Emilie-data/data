@@ -16,20 +16,21 @@ jobs:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
 
-      - name: Télécharger et dézipper la base de données dans site
+      - name: Télécharger et dézipper dans site/donnees
         run: |
-          mkdir -p site
+          rm -rf site/donnees
+          mkdir -p site/donnees
           curl -fsSL "https://www.data.gouv.fr/api/1/datasets/r/98f7cac6-6b29-4859-8739-51b825196959" -o /tmp/donnees.zip
-          unzip -o /tmp/donnees.zip -d site
+          unzip -o /tmp/donnees.zip -d site/donnees
 
       - name: Publier sur GitHub si les données ont changé
         run: |
-          git add site
+          git add site/donnees
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: mise a jour des donnees dans site"
+            git commit -m "chore: mise a jour de site/donnees"
             git push
           else
-            echo "Aucune modification détectée dans site."
+            echo "Aucune modification détectée dans site/donnees."
           fi
