@@ -25,5 +25,15 @@ jobs:
           "https://www.data.gouv.fr/api/1/datasets/r/cb51408e-2b97-43a4-94e2-c0de5c3bf5b2" \
           -o /tmp/donnees.zip
           unzip -o /tmp/donnees.zip -d site/donnees
-
+      - name: Publier sur GitHub si les données ont changé
+        run: |
+          git add site
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: mise a jour des donnees dans site"
+            git push
+          else
+            echo "Aucune modification détectée dans site."
           fi
+
