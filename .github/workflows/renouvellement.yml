@@ -3,7 +3,7 @@ name: Renouveler les donnees
 on:
   schedule:
     # Tous les lundis à 06:00 UTC
-    - cron: "57 9 * * 3"
+    - cron: "48 8 * * 5"
   workflow_dispatch:
 
 permissions:
